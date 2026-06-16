@@ -1,0 +1,520 @@
+<style>
+  .ms-wrap * { box-sizing: border-box; }
+  .ms-wrap {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    max-width: 860px;
+    margin: 0 auto;
+    color: #1a1a2e;
+    padding: 0 4px;
+  }
+
+  /* ── HERO ── */
+  .ms-hero {
+    background: linear-gradient(135deg, #2D1B69 0%, #5B3DC8 60%, #8B5CF6 100%);
+    border-radius: 18px;
+    padding: 40px 36px 36px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ms-hero::before {
+    content: '';
+    position: absolute;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+    top: -80px; right: -60px;
+  }
+  .ms-hero::after {
+    content: '';
+    position: absolute;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    bottom: -40px; left: 30px;
+  }
+  .ms-hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #C4B5FD;
+    margin-bottom: 10px;
+  }
+  .ms-hero-title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 8px;
+    line-height: 1.2;
+  }
+  .ms-hero-sub {
+    font-size: 15px;
+    color: #DDD6FE;
+    margin: 0 0 24px;
+    max-width: 520px;
+    line-height: 1.6;
+  }
+  .ms-mood-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .ms-mood-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 16px;
+    border-radius: 40px;
+    background: rgba(255,255,255,0.12);
+    color: #EDE9FE;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid rgba(255,255,255,0.18);
+    cursor: default;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── THIS MONTH BANNER ── */
+  .ms-month-banner {
+    background: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    color: #78350F;
+    line-height: 1.6;
+  }
+  .ms-month-banner strong { color: #451A03; }
+
+  /* ── SECTION HEADERS ── */
+  .ms-section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 0 4px;
+  }
+  .ms-section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .si-purple { background: #EDE9FE; }
+  .si-amber  { background: #FEF3C7; }
+  .si-teal   { background: #CCFBF1; }
+  .si-blue   { background: #DBEAFE; }
+  .si-rose   { background: #FFE4E6; }
+  .ms-section-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a2e;
+    margin: 0;
+  }
+  .ms-section-divider {
+    height: 1px;
+    background: #E5E7EB;
+    margin: 8px 0 20px;
+  }
+
+  /* ── BOOK CARDS ── */
+  .ms-book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .ms-book-card {
+    background: #fff;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 18px;
+    transition: box-shadow 0.15s;
+  }
+  .ms-book-card:hover { box-shadow: 0 4px 20px rgba(90,60,200,0.10); }
+  .ms-book-spine {
+    width: 44px; height: 58px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin-bottom: 12px;
+  }
+  .spine-1 { background: linear-gradient(135deg,#667eea,#764ba2); }
+  .spine-2 { background: linear-gradient(135deg,#0F2027,#203A43,#2C5364); }
+  .spine-3 { background: linear-gradient(135deg,#11998e,#38ef7d); }
+  .ms-book-title { font-size: 14px; font-weight: 600; color: #111827; margin-bottom: 2px; }
+  .ms-book-author { font-size: 12px; color: #6B7280; margin-bottom: 8px; }
+  .ms-book-why {
+    font-size: 12.5px;
+    color: #4B5563;
+    line-height: 1.55;
+    font-style: italic;
+    border-left: 2px solid #8B5CF6;
+    padding-left: 8px;
+    margin-bottom: 10px;
+  }
+  .ms-book-theme {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7C3AED;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── MOOD TAG ── */
+  .ms-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .tag-focus  { background: #DBEAFE; color: #1D4ED8; }
+  .tag-energy { background: #FEF3C7; color: #B45309; }
+  .tag-craft  { background: #EDE9FE; color: #6D28D9; }
+  .tag-calm   { background: #CCFBF1; color: #0F766E; }
+  .tag-ideas  { background: #FFE4E6; color: #BE123C; }
+
+  /* ── LISTEN TABLE ── */
+  .ms-listen-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .ms-listen-table thead tr {
+    background: #F9FAFB;
+  }
+  .ms-listen-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #6B7280;
+    padding: 10px 14px;
+    border-bottom: 1px solid #E5E7EB;
+  }
+  .ms-listen-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #F3F4F6;
+    vertical-align: middle;
+    color: #374151;
+  }
+  .ms-listen-table tr:last-child td { border-bottom: none; }
+  .ms-listen-table td:first-child { font-weight: 500; color: #111827; }
+  .ms-listen-wrap {
+    border: 1px solid #E5E7EB;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* ── PLAYLIST CARDS ── */
+  .ms-playlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+  }
+  .ms-playlist-card {
+    border-radius: 12px;
+    padding: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pl-focus  { background: linear-gradient(135deg,#1e3a5f,#2563EB); color: #fff; }
+  .pl-energy { background: linear-gradient(135deg,#7c2d12,#EA580C); color: #fff; }
+  .pl-calm   { background: linear-gradient(135deg,#064E3B,#059669); color: #fff; }
+  .pl-create { background: linear-gradient(135deg,#4C1D95,#7C3AED); color: #fff; }
+  .ms-playlist-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.75;
+    margin-bottom: 6px;
+  }
+  .ms-playlist-name {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .ms-playlist-meta { font-size: 11px; opacity: 0.8; margin-bottom: 10px; }
+  .ms-playlist-link {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* ── REFLECT CARD ── */
+  .ms-reflect {
+    background: linear-gradient(135deg,#F5F3FF,#EDE9FE);
+    border: 1px solid #DDD6FE;
+    border-radius: 16px;
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .ms-reflect-icon { font-size: 32px; margin-bottom: 12px; }
+  .ms-reflect-q {
+    font-size: 19px;
+    font-weight: 600;
+    color: #3730A3;
+    line-height: 1.5;
+    max-width: 520px;
+    margin: 0 auto 10px;
+  }
+  .ms-reflect-note { font-size: 13px; color: #6D28D9; }
+
+  /* ── SUGGEST BANNER ── */
+  .ms-suggest {
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    border-radius: 12px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 32px;
+  }
+  .ms-suggest-icon { font-size: 26px; flex-shrink: 0; margin-top: 2px; }
+  .ms-suggest-title { font-size: 14px; font-weight: 600; color: #14532D; margin-bottom: 4px; }
+  .ms-suggest-text { font-size: 13px; color: #166534; line-height: 1.6; }
+
+  /* ── FOOTER ── */
+  .ms-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #9CA3AF;
+    padding: 28px 0 8px;
+    line-height: 1.7;
+  }
+  .ms-footer strong { color: #7C3AED; }
+</style>
+
+<div class="ms-wrap">
+
+  <!-- HERO -->
+  <div class="ms-hero">
+    <div class="ms-hero-eyebrow">✦ Purple Software · People &amp; Culture</div>
+    <h1 class="ms-hero-title">🧠 Purple MindStack</h1>
+    <p class="ms-hero-sub">Your space to read, listen, think, and recharge. Curated every month by your People team — because great work starts with a great mind.</p>
+    <div class="ms-mood-row">
+      <span class="ms-mood-pill">⚡ Need energy</span>
+      <span class="ms-mood-pill">🎯 Deep focus</span>
+      <span class="ms-mood-pill">✨ Creative mode</span>
+      <span class="ms-mood-pill">🌿 Need calm</span>
+      <span class="ms-mood-pill">📖 Just exploring</span>
+    </div>
+  </div>
+
+  <!-- THIS MONTH BANNER -->
+  <div class="ms-month-banner">
+    <strong>🗓️ June 2026 theme: Ownership &amp; Craft</strong><br>
+    This month we're thinking about what it means to truly own your work — the pride, the precision, and the deep satisfaction of doing something well. Every pick this month connects to that thread.
+  </div>
+
+  <!-- ── BOOKS ── -->
+  <div class="ms-section-head">
+    <div class="ms-section-icon si-purple">📚</div>
+    <h2 class="ms-section-title">Books on the shelf</h2>
+  </div>
+  <div class="ms-section-divider"></div>
+
+  <div class="ms-book-grid">
+
+    <div class="ms-book-card">
+      <div class="ms-book-spine spine-1">📘</div>
+      <div class="ms-book-title">Extreme Ownership</div>
+      <div class="ms-book-author">Jocko Willink &amp; Leif Babin</div>
+      <div class="ms-book-why">"There are no bad teams, only bad leaders." Own everything in your world — completely. No excuses, no blame, just results.</div>
+      <div style="margin-top:10px;">
+        <span class="ms-tag tag-energy">⚡ Energy</span>
+        &nbsp;<span class="ms-book-theme">Leadership · Accountability</span>
+      </div>
+    </div>
+
+    <div class="ms-book-card">
+      <div class="ms-book-spine spine-2">📗</div>
+      <div class="ms-book-title">Deep Work</div>
+      <div class="ms-book-author">Cal Newport</div>
+      <div class="ms-book-why">The ability to focus without distraction is becoming the superpower of our era. This book shows you how to reclaim it.</div>
+      <div style="margin-top:10px;">
+        <span class="ms-tag tag-focus">🎯 Focus</span>
+        &nbsp;<span class="ms-book-theme">Focus · Performance</span>
+      </div>
+    </div>
+
+    <div class="ms-book-card">
+      <div class="ms-book-spine spine-3">📕</div>
+      <div class="ms-book-title">Mastery</div>
+      <div class="ms-book-author">Robert Greene</div>
+      <div class="ms-book-why">What separates masters from everyone else isn't talent — it's the relationship they build with their work over time. Patient, deliberate, obsessive.</div>
+      <div style="margin-top:10px;">
+        <span class="ms-tag tag-craft">✨ Craft</span>
+        &nbsp;<span class="ms-book-theme">Craft · Excellence</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── PODCASTS ── -->
+  <div class="ms-section-head">
+    <div class="ms-section-icon si-amber">🎙️</div>
+    <h2 class="ms-section-title">Podcasts worth your time</h2>
+  </div>
+  <div class="ms-section-divider"></div>
+
+  <div class="ms-listen-wrap">
+    <table class="ms-listen-table">
+      <thead>
+        <tr>
+          <th>Episode</th>
+          <th>Where to find it</th>
+          <th>Mood</th>
+          <th>Length</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>The science of motivation — Daniel Pink</td>
+          <td>TED Radio Hour · Spotify / Apple</td>
+          <td><span class="ms-tag tag-energy">⚡ Energy</span></td>
+          <td>22 min</td>
+        </tr>
+        <tr>
+          <td>How to build anything exceptionally well</td>
+          <td>Lex Fridman Podcast #301</td>
+          <td><span class="ms-tag tag-craft">✨ Craft</span></td>
+          <td>1h 10min</td>
+        </tr>
+        <tr>
+          <td>Ownership thinking — what it really means</td>
+          <td>Jocko Podcast #1 · Spotify</td>
+          <td><span class="ms-tag tag-energy">⚡ Energy</span></td>
+          <td>45 min</td>
+        </tr>
+        <tr>
+          <td>The one about deep focus and flow states</td>
+          <td>Hidden Brain — Ep. "The Scarcity Trap"</td>
+          <td><span class="ms-tag tag-focus">🎯 Focus</span></td>
+          <td>50 min</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── PLAYLISTS ── -->
+  <div class="ms-section-head" style="margin-top:36px;">
+    <div class="ms-section-icon si-teal">🎵</div>
+    <h2 class="ms-section-title">Soundscapes &amp; playlists</h2>
+  </div>
+  <div class="ms-section-divider"></div>
+
+  <div class="ms-playlist-grid">
+    <div class="ms-playlist-card pl-focus">
+      <div class="ms-playlist-label">🎯 Deep focus</div>
+      <div class="ms-playlist-name">Brain.fm — Work session</div>
+      <div class="ms-playlist-meta">Engineered for concentration · 2 hrs</div>
+      <a class="ms-playlist-link" href="https://brain.fm" target="_blank">Open →</a>
+    </div>
+    <div class="ms-playlist-card pl-energy">
+      <div class="ms-playlist-label">⚡ Energy boost</div>
+      <div class="ms-playlist-name">Epic Work Motivation</div>
+      <div class="ms-playlist-meta">YouTube · Hans Zimmer &amp; more</div>
+      <a class="ms-playlist-link" href="https://youtube.com" target="_blank">Open →</a>
+    </div>
+    <div class="ms-playlist-card pl-calm">
+      <div class="ms-playlist-label">🌿 Calm &amp; reset</div>
+      <div class="ms-playlist-name">Weightless — Most relaxing</div>
+      <div class="ms-playlist-meta">Marconi Union · Spotify · 8 min</div>
+      <a class="ms-playlist-link" href="https://open.spotify.com" target="_blank">Open →</a>
+    </div>
+    <div class="ms-playlist-card pl-create">
+      <div class="ms-playlist-label">✨ Creative mode</div>
+      <div class="ms-playlist-name">Lo-fi for makers</div>
+      <div class="ms-playlist-meta">No lyrics · Spotify · Always on</div>
+      <a class="ms-playlist-link" href="https://open.spotify.com" target="_blank">Open →</a>
+    </div>
+  </div>
+
+  <!-- ── ARTICLES ── -->
+  <div class="ms-section-head" style="margin-top:36px;">
+    <div class="ms-section-icon si-blue">📰</div>
+    <h2 class="ms-section-title">Articles worth reading</h2>
+  </div>
+  <div class="ms-section-divider"></div>
+
+  <div class="ms-listen-wrap">
+    <table class="ms-listen-table">
+      <thead>
+        <tr>
+          <th>Article</th>
+          <th>Source</th>
+          <th>Mood</th>
+          <th>Read time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>How to find work you love</td>
+          <td>Scott Dinsmore · Medium</td>
+          <td><span class="ms-tag tag-ideas">💡 Ideas</span></td>
+          <td>8 min</td>
+        </tr>
+        <tr>
+          <td>The craftsman mindset — stop following your passion</td>
+          <td>Cal Newport · calnewport.com</td>
+          <td><span class="ms-tag tag-craft">✨ Craft</span></td>
+          <td>6 min</td>
+        </tr>
+        <tr>
+          <td>Why ownership changes everything at work</td>
+          <td>Harvard Business Review</td>
+          <td><span class="ms-tag tag-energy">⚡ Energy</span></td>
+          <td>5 min</td>
+        </tr>
+        <tr>
+          <td>The attention diet: reclaim your focus</td>
+          <td>Mark Manson · markmanson.net</td>
+          <td><span class="ms-tag tag-focus">🎯 Focus</span></td>
+          <td>10 min</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── REFLECT ── -->
+  <div class="ms-section-head" style="margin-top:36px;">
+    <div class="ms-section-icon si-rose">💬</div>
+    <h2 class="ms-section-title">This month's reflection prompt</h2>
+  </div>
+  <div class="ms-section-divider"></div>
+
+  <div class="ms-reflect">
+    <div class="ms-reflect-icon">🪞</div>
+    <div class="ms-reflect-q">"What did you work on this month that made you feel genuinely proud — and what does that tell you about the kind of work you're built for?"</div>
+    <div class="ms-reflect-note">Take 5 minutes. Write it privately, share with your team lead, or just sit with it. No wrong answers.</div>
+  </div>
+
+  <!-- ── SUGGEST ── -->
+  <div class="ms-suggest">
+    <div class="ms-suggest-icon">💌</div>
+    <div>
+      <div class="ms-suggest-title">Got a great find? Share it with the team.</div>
+      <div class="ms-suggest-text">Found a podcast, book, article, or playlist you think everyone should experience? Drop it in <strong>#mindstack-suggestions</strong> on Slack or email the People team. Your pick might be featured next month. We read every suggestion. 💜</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ms-footer">
+    Purple MindStack is refreshed every first Monday of the month.<br>
+    Built with care by your <strong>People &amp; Culture team</strong> at Purple Software 💜
+  </div>
+
+</div>
